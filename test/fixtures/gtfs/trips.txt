@@ -1,0 +1,50 @@
+route_id,service_id,trip_id,trip_headsign,direction_id,block_id,shape_id,wheelchair_accessible,bikes_allowed
+4,5,578798,Lavoisier,0,2B-3,40025,0,0
+1,5,571262,Milétrie Laborit,0,11-22,40004,0,0
+1,5,571259,Mignaloux Aquitaine,0,11-3,40000,0,0
+1,5,571293,Stade Auxances,1,11-9,40001,0,0
+1,5,571294,Stade Auxances,1,11-17,40001,0,0
+1,5,570584,Rue des Artisans,0,11-2,39995,0,0
+162,5,574034,Buxerolles Mairie,1,3-1,40270,0,0
+114,5,574950,Futuroscope LPI,0,1-11,40139,0,0
+225,5,574305,Gare Grand Cerf,0,O-1,40417,0,0
+3,5,578770,Lavoisier,0,2A-9,40016,0,0
+3,5,578774,Lavoisier,0,2A-9,40010,0,0
+232,5,573723,Chauvigny Mairie,1,33-6,40439,0,0
+1,5,569841,Mignaloux Aquitaine,0,11-91,39992,0,0
+225,5,574306,Gare Grand Cerf,0,O-1,40417,0,0
+114,5,574876,Milétrie Patis,1,1-9,40138,0,0
+114,5,574953,Futuroscope LPI,0,1-9,40139,0,0
+156,5,570474,Champlain,0,13-9,40217,0,0
+156,5,570456,Buxerolles Bourg,1,13-7,40219,0,0
+114,5,574877,Milétrie Patis,1,1-8,40138,0,0
+114,5,574022,Notre-Dame,1,1-13,40135,0,0
+114,5,574774,Les Glières,0,1-105,40144,0,0
+114,5,574822,Les Glières,0,1-107,40144,0,0
+114,5,574820,Les Glières,0,1-106,40144,0,0
+114,5,578874,Milétrie Patis,1,1-5,40131,0,0
+114,5,574871,Futuroscope LPI,0,1-3,40146,0,0
+114,5,574952,Futuroscope LPI,0,1-3,40139,0,0
+3,5,573324,Lavoisier,0,2A-3,40016,0,0
+3,5,578772,Lavoisier,0,2A-5,40016,0,0
+4,5,578818,Lavoisier,0,2B-4,40023,0,0
+4,5,578799,Victor Hugo,0,2B-5,40020,0,0
+4,5,578815,Lavoisier,0,2B-5,40023,0,0
+162,5,571429,Poitiers Sud,0,3-1,40269,0,0
+162,5,574031,Poitiers Sud,0,3-2 ,40269,0,0
+162,5,574357,Poitiers Sud,0,3-9,40269,0,0
+162,5,574358,Poitiers Sud,0,3-16,40269,0,0
+162,5,574359,Poitiers Sud,0,3-18,40269,0,0
+162,5,574437,Buxerolles Mairie,1,3-13,40270,0,0
+162,5,574440,Poitiers Sud,0,3-13,40269,0,0
+162,5,574438,Buxerolles Mairie,1,3-12,40261,0,0
+162,5,574439,Buxerolles Mairie,1,3-9,40270,0,0
+156,5,570486,Buxerolles Bourg,1,13-10,40218,0,0
+156,5,570517,Champlain,0,13-6,40217,0,0
+155,5,576146,Campus,0,15-9,40207,0,0
+161,5,575921,Vélodrome,1,16-6,40250,0,0
+161,5,575929,Edith Augustin,0,16-7,40251,0,0
+160,5,575745,AFT Le Carreau,1,17-8,40243,0,0
+160,5,575679,Place Lepetit,1,17-1 ,40237,0,0
+160,5,575713,Vouneuil Nougeraie,0,17-9,40242,0,0
+41,5,575803,Victor Hugo,0,N2B-1,40065,0,0

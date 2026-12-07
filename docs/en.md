@@ -1,0 +1,76 @@
+# Vitalis Poitiers
+
+## Overview
+
+This integration brings the **Vitalis network** into Gladys: the buses of Grand Poitiers. It gives the **next departures, corrected in real time, with their delay**, at the stops you choose (three in the form, up to 10 more with a button), filtered by line and direction. Each stop becomes a device to show on a dashboard and to use in scenes.
+
+The data come from the **official open data of Vitalis** (published by Grand Poitiers) under the Licence Ouverte 2.0 (Etalab): no account and no key to create. The **timetable** (GTFS) is asked again once a day, downloaded only when it changed, and kept by the integration. The **real time** (GTFS-RT) of the whole network is read in **one request for every followed stop**, every minute by default (every 10 minutes while no stop announces anything in the next half hour, at night).
+
+Vitalis gives the **estimated time of its buses for the next two hours**: those departures have their estimated time and their delay. The others are the **timetable**, marked "(timetable)". **Cancelled trips** and **stops not served** (a run cut short, a diversion) are shown; a bus already gone is no longer announced, even when it was early.
+
+Vitalis publishes **no traffic messages** in its open data: the integration therefore shows none. The disruption messages stay on [vitalis-poitiers.fr](https://www.vitalis-poitiers.fr/).
+
+This is a **cloud** integration: it contacts `data.gouv.fr` and `data.grandpoitiers.fr` (timetable and real time) only. Nothing else leaves your network.
+
+## Requirements
+
+- Gladys Assistant 5.3.0 or later.
+- Nothing else: the open data of Vitalis need no account.
+
+## Configuration
+
+| Field                    | What to enter                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Stop 1, 2, 3             | The name of the stop as written on it ("Notre-Dame", "Gare Grand Cerf") or the id of a platform ("20187"). |
+| Line                     | Only this line: "1", "2A", "11", "E", "N2B". Empty: every line of the stop.                                |
+| Direction                | Only the destinations holding these words: "Glières", "Milétrie \| Futuroscope". Empty: both ways.         |
+| Reading of the real time | Every 30 seconds, every minute, every 2 minutes or every 5 minutes.                                        |
+| Language of the texts    | Names of the devices, summaries and outputs of the scenes. Stop names and destinations stay in French.     |
+
+A stop gathers the platforms of one name in one place: "Notre-Dame" gives the buses of both directions. A name in two places makes two stops: their lines tell them apart. The **Find a stop** button gives the stops holding a few words, with the ids of their platforms and their lines ("Gare Grand Cerf [20001, 20002] → 2A, 2B, 13, N2B, O"). A few words are enough when one stop only holds them. **Test the connection** asks for the timetable again and reads each stop at once.
+
+A line is written as on the bus: "1" to "35", "2A" and "2B" (the Pictaviennes), "1E", "A" to "E", the Noctambus "N2A", "N2B", "N11", the school lines ("S1", "P20"…). The route ids of Vitalis are other numbers ("114" is the line 1): always type the name. Stops served **on booking** (the Flex'e-bus, some evening runs of the lines 10, 11, 13, 27…) are never announced as departures, and a line served on demand only is not offered.
+
+More stops than the three of the form (home, work, school…): **Add a stop** takes the same three fields — stop, line, direction — and follows up to 10 more stops. **List the stops** shows every followed stop, numbered; **Remove a stop** takes that number (or the name). The added stops are kept in the configuration of Gladys, so in its backups.
+
+## Usage
+
+### Devices
+
+In the **Discover** tab, create the devices you want: **Vitalis \<stop\>**, with the next departure as text ("1 → Les Glières · 3 min (+1 min late)"), the wait of the next departure and of the following one (minutes), and the delay of the next one (minutes, published only when it is followed in real time).
+
+At night, with no departure in the next three hours, the device gives the first departure of the morning.
+
+### Dashboard widget
+
+![The Vitalis departures widget at Notre-Dame (generated illustration, not a screenshot)](https://raw.githubusercontent.com/William-De71/gladys-vitalis-poitiers/main/docs/assets/widgets.en.png)
+
+**Poitiers departures**: the next departures of a stop, compact. One row per line and destination, with its next two departures, each with its unit ("2 min · 17 min"; the time beyond an hour of wait: "23:55 · 00:05"). A departure of another day gives its day ("tomorrow 05:40") and is then shown alone. The trips cancelled within the hour and the stops not served are shown ("7 min · cancelled 18:58 · 22 min") and turn the row orange, like a delay of 5 minutes or more. When a row is too long, the departure after the next goes first, then the cancellations: the next departure always stays. The **Routes shown** setting sets the number of rows. Pick a followed stop, or type any stop (and a line) in the settings of the widget. With **Several stops**, one widget shows several stop devices: those of one stop are gathered under its name; for different stops, each stop opens with a row of its name.
+
+### Scenes
+
+Triggers, once per change (the first reading is only a baseline):
+
+- **Vitalis: departure soon**: a departure of a followed stop leaves in 2, 3, 5, 10, 15 or 20 minutes, counted on its real-time estimate.
+- **Vitalis: departure cancelled**: a trip of the next hour at a followed stop is cancelled, or does not serve the stop (diversion).
+
+Each gives a ready-made sentence, `{{triggerEvent.data.summary}}`, and its values (line, destination, time, delay…). The action **Vitalis: next departures** returns the same kind of values, to put in a message or test in a condition.
+
+Examples:
+
+- When the 1 towards Les Glières leaves Notre-Dame in 10 minutes → turn the hall lamp green.
+- When a departure of your stop is cancelled → send the summary to your phone before you leave.
+- Every weekday at 7:30 → read the next departures of your stop and have the kitchen speaker announce them.
+
+### Transport
+
+Cloud only: the data come from the internet. The timetable once a day, the real time of the whole network in one request.
+
+## Troubleshooting
+
+- **"Unknown or ambiguous"**: use **Find a stop**, then copy the exact name or a platform id; for a line, its name as on the bus ("1", "2A", "11", "N2B").
+- **"(timetable)" after a departure**: the trip is not followed in real time yet (Vitalis sends the next two hours); the time is the timetable.
+- **No departure in the direction typed**: the destinations are the last stops of the trips ("Les Glières", "Milétrie Laborit", "Poitiers Sud", "Lavoisier"); empty the direction to see them all.
+- **No traffic messages**: Vitalis publishes none in its open data; see vitalis-poitiers.fr.
+- **"The open data of Vitalis do not answer"**: the integration tries again at each reading; meanwhile, the departures come from the timetable kept.
+- **To report a problem**: press **Diagnostic**, then copy the lines starting with "Vitalis diagnostic" from the Logs tab into a GitHub issue or a reply on the forum, with the versions of Gladys and of the integration.

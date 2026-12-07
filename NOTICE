@@ -1,0 +1,22 @@
+Gladys Vitalis Poitiers integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The timetable (GTFS) and the real-time trip updates (GTFS-RT) come from the
+open data of Vitalis, the bus network of Grand Poitiers, published on
+https://transport.data.gouv.fr/datasets/offre-de-transport-du-reseau-vitalis
+(files served by the open data portal of Grand Poitiers,
+data.grandpoitiers.fr, through their stable links on data.gouv.fr) under the
+Licence Ouverte / Open Licence 2.0 (Etalab):
+https://www.etalab.gouv.fr/licence-ouverte-open-licence/. Source: Vitalis,
+Grand Poitiers. The widgets show the source (Vitalis) and the time of each
+reading. The files under test/fixtures are extracts of these data, kept
+under the same licence.
+
+The logo on cover.jpg and docs/assets/cover.svg is the logo of Vitalis, from
+its website vitalis-poitiers.fr; the marks belong to Vitalis and Grand
+Poitiers.
+
+This community integration is not affiliated with, endorsed or sponsored by
+Vitalis or Grand Poitiers.
